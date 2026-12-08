@@ -7,6 +7,7 @@ import { homeFor } from "../utils/roles.js";
 import Icon from "../components/Icon.jsx";
 import HeroArt from "../components/HeroArt.jsx";
 import { input, btn, errorText, label } from "../utils/ui.js";
+import ThemeToggle from "../components/ThemeToggle.jsx";
 
 export default function Login() {
   const { login } = useAuth();

@@ -1,3 +1,4 @@
+import ThemeToggle from "./components/ThemeToggle.jsx";
 import { Navigate, Route, Routes } from "react-router-dom";
 import { useAuth } from "./context/AuthContext.jsx";
 import { homeFor } from "./utils/roles.js";

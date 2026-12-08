@@ -1,9 +1,10 @@
 import { Link } from "react-router-dom";
 import Icon from "../components/Icon.jsx";
 import ServiceArt from "../components/ServiceArt.jsx";
-import HeroArt from "../components/HeroArt.jsx";
+import HeroHouse from "../components/HeroHouse.jsx";
+import { Reveal, CountUp, SplitWords } from "../components/Motion.jsx";
+import ThemeToggle from "../components/ThemeToggle.jsx";
 import Stepper from "../components/Stepper.jsx";
-import CountUp from "../components/CountUp.jsx";
 import { SERVICES, AREAS } from "../utils/services.js";
 
 const FEATURES = [
@@ -24,11 +25,13 @@ export default function Landing() {
       <header className="mx-auto flex max-w-6xl items-center justify-between px-4 py-5">
         <span className="font-display text-2xl font-extrabold text-brand-deep">Sahulat</span>
         <div className="flex gap-2">
+          <ThemeToggle />
           <Link to="/login" className="btn-ghost">Log in</Link>
           <Link to="/register" className="btn">Get started</Link>
         </div>
       </header>
 
+      <Reveal>
       <section className="relative mesh">
         <span className="animate-drift pointer-events-none absolute -left-24 top-24 h-72 w-72 rounded-full bg-gold/25 blur-3xl" aria-hidden="true" />
         <span className="animate-drift pointer-events-none absolute -right-20 top-0 h-80 w-80 rounded-full bg-brand/20 blur-3xl" aria-hidden="true" />
@@ -59,11 +62,11 @@ export default function Landing() {
           </div>
 
           <div className="animate-rise" style={{ animationDelay: "120ms" }}>
-            <HeroArt />
+            <HeroHouse />
           </div>
         </div>
       </section>
-
+</Reveal>
       <section className="mx-auto max-w-6xl px-4">
         <div className="grid gap-4 rounded-3xl bg-white/80 p-6 shadow-[0_12px_40px_-20px_rgba(10,77,60,0.3)] backdrop-blur sm:grid-cols-3">
           {stats.map((s) => (

@@ -1,0 +1,112 @@
+/* ==========================================================================
+   theme.css: Sahulat design tokens (light + dark)
+   Colors are stored as space-separated RGB channels so Tailwind alpha
+   utilities keep working:  bg-brand/15  ->  rgb(var(--primary) / .15)
+   ========================================================================== */
+:root {
+  /* --- Light theme --- */
+  --bg:           250 250 247;  /* #FAFAF7 soft off-white            */
+  --surface:      255 255 255;  /* cards, inputs                      */
+  --surface-2:    243 245 240;  /* subtle panels, skeletons           */
+  --text:          17  24  21;  /* near-black green-tinted            */
+  --muted:         84 100  92;  /* secondary text (AA on --bg)        */
+  --border:       224 229 222;
+  --primary:       11  92  63;  /* #0B5C3F deep emerald               */
+  --primary-deep:   6  62  42;
+  --on-primary:   255 255 255;  /* text on primary buttons            */
+  --accent:       245 166  35;  /* #F5A623 warm amber                 */
+  --on-accent:     17  24  21;
+  --teal:          15 118 110;  /* hero gradient partner              */
+
+  --shadow-color: 11 60 42;
+  --shadow-sm: 0 1px 2px rgb(var(--shadow-color) / .06), 0 4px 12px -4px rgb(var(--shadow-color) / .10);
+  --shadow-md: 0 2px 4px rgb(var(--shadow-color) / .05), 0 12px 28px -10px rgb(var(--shadow-color) / .18);
+  --shadow-lg: 0 4px 8px rgb(var(--shadow-color) / .06), 0 28px 56px -18px rgb(var(--shadow-color) / .32);
+  --glow:      0 10px 30px -8px rgb(var(--primary) / .45);
+  --glow-gold: 0 10px 30px -8px rgb(var(--accent) / .55);
+
+  --glass-bg: rgb(255 255 255 / .62);
+  --glass-border: rgb(255 255 255 / .75);
+  --grain-opacity: .05;
+
+  /* --- Shape & motion --- */
+  --radius-card: 20px;
+  --radius-pill: 999px;
+  --ease: cubic-bezier(.4, 0, .2, 1);
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --t: .3s;
+
+  /* --- Fonts --- */
+  --font-display: "Sora", "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  color-scheme: light;
+}
+
+/* --- Dark theme: set by <html data-theme="dark"> --- */
+:root[data-theme="dark"] {
+  --bg:            10  20  16;  /* #0A1410 */
+  --surface:       15  31  26;  /* #0F1F1A */
+  --surface-2:     20  40  33;
+  --text:         232 245 238;  /* #E8F5EE */
+  --muted:        154 180 167;
+  --border:        36  62  52;
+  --primary:       52 190 138;  /* lifted emerald for contrast on dark */
+  --primary-deep:  16 130  92;
+  --on-primary:     5  22  15;  /* dark text on bright emerald (AAA)   */
+  --accent:       245 166  35;  /* amber stays */
+  --teal:          20 150 140;
+
+  --shadow-color: 0 0 0;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / .4), 0 4px 12px -4px rgb(0 0 0 / .5);
+  --shadow-md: 0 2px 4px rgb(0 0 0 / .35), 0 14px 30px -10px rgb(0 0 0 / .6);
+  --shadow-lg: 0 4px 8px rgb(0 0 0 / .4), 0 30px 60px -18px rgb(0 0 0 / .7);
+  --glow:      0 0 0 1px rgb(var(--primary) / .25), 0 10px 36px -8px rgb(var(--primary) / .45); /* emerald glow */
+  --glow-gold: 0 10px 30px -8px rgb(var(--accent) / .45);
+
+  --glass-bg: rgb(15 31 26 / .60);
+  --glass-border: rgb(255 255 255 / .08);
+  --grain-opacity: .07;
+
+  color-scheme: dark;
+}
+
+/* Smooth theme change: ThemeToggle adds .theme-transition to <html> for 400ms
+   only, so it never interferes with hover/transform transitions. */
+.theme-transition,
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after {
+  transition: background-color .4s var(--ease), color .4s var(--ease),
+              border-color .4s var(--ease), fill .4s var(--ease),
+              stroke .4s var(--ease), box-shadow .4s var(--ease) !important;
+}
+
+/* Custom scrollbar + selection */
+html { scrollbar-width: thin; scrollbar-color: rgb(var(--primary) / .55) rgb(var(--bg)); scroll-behavior: smooth; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: rgb(var(--bg)); }
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--primary) / .45);
+  border-radius: 999px; border: 3px solid rgb(var(--bg));
+}
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--primary) / .75); }
+::selection { background: rgb(var(--accent) / .45); color: rgb(var(--text)); }
+
+/* Dark-mode safety net: remaps hard-coded Tailwind utilities that older
+   components may still use (bg-white, text-slate-*, border-slate-*), so no
+   JSX has to change. Remove once components use token classes. */
+:root[data-theme="dark"] .bg-white { background-color: rgb(var(--surface)); }
+:root[data-theme="dark"] .bg-white\/90,
+:root[data-theme="dark"] .bg-white\/80 { background-color: rgb(var(--surface) / .8); }
+:root[data-theme="dark"] .text-slate-400,
+:root[data-theme="dark"] .text-slate-500,
+:root[data-theme="dark"] .text-slate-600,
+:root[data-theme="dark"] .text-slate-700 { color: rgb(var(--muted)); }
+:root[data-theme="dark"] .text-slate-800,
+:root[data-theme="dark"] .text-slate-900 { color: rgb(var(--text)); }
+:root[data-theme="dark"] .border-slate-200,
+:root[data-theme="dark"] .border-slate-300 { border-color: rgb(var(--border)); }
+:root[data-theme="dark"] .bg-slate-50,
+:root[data-theme="dark"] .bg-slate-100 { background-color: rgb(var(--surface-2)); }
