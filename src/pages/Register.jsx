@@ -17,7 +17,7 @@ const ROLES = [
 export default function Register() {
   const { signUp } = useAuth();
   const navigate = useNavigate();
-  const { register, handleSubmit, watch, formState: { isSubmitting } } = useForm({
+  const { register, handleSubmit, watch, formState: { isSubmitting, errors } } = useForm({
     defaultValues: { role: "customer", area: "DHA", category: "Home Services" },
   });
   const role = watch("role");
@@ -67,15 +67,19 @@ export default function Register() {
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="sm:col-span-2">
             <label className={label}>Full name</label>
-            <input className={input} placeholder="Your name" {...register("name", { required: true })} />
+            <input className={input} placeholder="Your name" {...register("name", { required: "Full name is required" })} />
+            {errors.name && <p className={errorText}>{errors.name.message}</p>}
           </div>
           <div className="sm:col-span-2">
             <label className={label}>Email</label>
-            <input className={input} type="email" placeholder="you@example.com" {...register("email", { required: true })} />
+            <input className={input} type="email" placeholder="you@example.com" {...register("email", { required: "Email is required", pattern: { value: /^\S+@\S+\.\S+$/, message: "Please enter a valid email" } })} />
+            {errors.email && <p className={errorText}>{errors.email.message}</p>}
           </div>
           <div className="sm:col-span-2">
             <label className={label}>Password</label>
-            <input className={input} type="password" placeholder="At least 8 characters" {...register("password", { required: true, minLength: 8 })} />
+            <input className={input} type="password" placeholder="At least 6 characters" {...register("password", { required: "Password is required", minLength: { value: 6, message: "Password must be at least 6 characters" } })} />
+            {errors.password && <p className={errorText}>{errors.password.message}</p>}
+            <p className="mt-1 text-xs text-slate-500">At least 6 characters. You can use only numbers or only letters.</p>
           </div>
           <div>
             <label className={label}>Area</label>
